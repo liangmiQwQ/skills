@@ -22,6 +22,13 @@
       "skillPath": "skills/creating-projects/SKILL.md",
       "computedHash": "fe3cdf9d8f50d62562b44683c63c534521364628c54cff8a0777ea1a16129bc9"
     },
+    "forkstack": {
+      "source": "liangmiQwQ/forkstack",
+      "commit": "d3de2d5507ed6df53e93761e22fc7ac066f9c36a",
+      "sourceType": "github",
+      "skillPath": "skills/forkstack/SKILL.md",
+      "computedHash": "f3a7d18613e7451e5719bab99378c2a01639abd0919b5e2468d23d8529b6180e"
+    },
     "frontend-design": {
       "source": "anthropics/skills",
       "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",

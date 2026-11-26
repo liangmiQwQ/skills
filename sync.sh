@@ -14,7 +14,7 @@ ska() {
 
 ska anthropics/skills --skill frontend-design
 ska slidevjs/slidev
-ska antfu/skills --skill antfu-issue-triage nitro nuxt pinia pnpm unocss vite vitepress vitest
+ska antfu/skills --skill antfu-issue-triage nitro nuxt pinia unocss vitepress vitest
 ska liangmiQwQ/mo --skill global-projects
 ska liangmiQwQ/new
 ska liangmiQwQ/vp-config

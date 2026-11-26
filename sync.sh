@@ -18,6 +18,7 @@ ska antfu/skills --skill antfu-issue-triage nitro nuxt pinia pnpm unocss vite vi
 ska liangmiQwQ/mo --skill global-projects
 ska liangmiQwQ/new
 ska liangmiQwQ/vp-config
+ska liangmiQwQ/forkstack
 ska liangmiQwQ/language-learning
 ska yetone/kill-ai-slop
 ska zerob13/skills --skill test-doctor

@@ -24,10 +24,10 @@
     },
     "forkstack": {
       "source": "liangmiQwQ/forkstack",
-      "commit": "d3de2d5507ed6df53e93761e22fc7ac066f9c36a",
+      "commit": "dfe4c0a86080bf4a83f5a6303a3fa32259860b9c",
       "sourceType": "github",
       "skillPath": "skills/forkstack/SKILL.md",
-      "computedHash": "f3a7d18613e7451e5719bab99378c2a01639abd0919b5e2468d23d8529b6180e"
+      "computedHash": "2bf38dcb4b48b55c1466ef4495463c4d0a77139a6bd604a5170115f8a41d9293"
     },
     "frontend-design": {
       "source": "anthropics/skills",
@@ -115,10 +115,10 @@
     },
     "use-vp-config": {
       "source": "liangmiQwQ/vp-config",
-      "commit": "bd45716b465596af1379e32934941994e74de801",
+      "commit": "93c4ef8688035c0df0caa6cdd8d7e90e75f7f958",
       "sourceType": "github",
       "skillPath": "skills/use-vp-config/SKILL.md",
-      "computedHash": "b6345688e806cb6ff9f0cc6e25591ebb1112e6963e2d309f1e872a3a7ef9fbb1"
+      "computedHash": "22dd19f25216b7731d2acb238aa6facce46bbcf7e3a1ec617683f358bc963728"
     },
     "vitepress": {
       "source": "antfu/skills",

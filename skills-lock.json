@@ -24,7 +24,7 @@
     },
     "forkstack": {
       "source": "liangmiQwQ/forkstack",
-      "commit": "dfe4c0a86080bf4a83f5a6303a3fa32259860b9c",
+      "commit": "163449b0a4eed49461bedd6c6c3bbb60424b3b8c",
       "sourceType": "github",
       "skillPath": "skills/forkstack/SKILL.md",
       "computedHash": "2bf38dcb4b48b55c1466ef4495463c4d0a77139a6bd604a5170115f8a41d9293"

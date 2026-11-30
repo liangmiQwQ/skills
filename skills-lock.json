@@ -24,7 +24,7 @@
     },
     "forkstack": {
       "source": "liangmiQwQ/forkstack",
-      "commit": "163449b0a4eed49461bedd6c6c3bbb60424b3b8c",
+      "commit": "f7b86c76acd193af79c3e61021165ffe154a372e",
       "sourceType": "github",
       "skillPath": "skills/forkstack/SKILL.md",
       "computedHash": "2bf38dcb4b48b55c1466ef4495463c4d0a77139a6bd604a5170115f8a41d9293"
@@ -94,7 +94,7 @@
     },
     "slidev": {
       "source": "slidevjs/slidev",
-      "commit": "3de6c46befe3f003828e378408c48f21db16ea45",
+      "commit": "dd05e1d93e4fd1aa23ff68714f25886abac92be2",
       "sourceType": "github",
       "skillPath": "skills/slidev/SKILL.md",
       "computedHash": "e16fe3f6e5c5d5ad1c156ca9250d89b455aed2663b9482e9dbdf59a4ea8c2364"

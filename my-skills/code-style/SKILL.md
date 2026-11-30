@@ -1,6 +1,6 @@
 ---
 name: code-style
-description: You are required to load this before writing code. Do not use this skill for reading code or analyzing tasks unless users require to care about codestyle.
+description: You are required to load this before writing code, including adding a new feature to existing code. Do not use this skill for reading code or analyzing tasks unless users require to care about codestyle.
 ---
 
 Load $precise-minor-adjustment skill as needed, it is used to tell agents how to make code simple and consistent with other parts in codebase.
@@ -17,6 +17,20 @@ Read the corresponding file below as needed:
 | Rust                    | `languages/rust.md`  |
 
 The most important rule of my code style is always to find the regular patterns emerging from irregular logic. You can change the way you organize the code, and use comment to achieve this goal.
+
+## Adding a New Feature
+
+When adding a new feature to an existing implementation, don't implement it directly. Instead, seek if there could be a universal structure.
+
+A universal structure is one shape that holds this feature and the similar ones next to it, so the next one is just another entry, not another special case. Before writing, ask:
+
+- Is this feature one more case of something the code already does in a few places?
+- Are there `if`s or flags scattered around that would become one `match`, one table, or one list if this feature joined them?
+- Will the next similar feature need its own special handling again?
+
+If yes, build (or extend) that structure, and put the new feature in as one regular case of it. For example, a third `if kind == ...` check scattered across a function should probably become a `match` over `kind`, where each branch is a simple line.
+
+If the feature really is a one-off and nothing similar exists, then don't invent an abstraction for it. But check first, do not skip this step.
 
 ## Organize
 
@@ -70,4 +84,4 @@ When you are rejecting an unreasonable diagnostics, prefer use comment (`// oxli
 
 ## After writing
 
-After finishing the goal, you need to review your own code. Especially focus on the code organization.
+After finishing the goal, you need to review your own code. Especially focus on the code organization. If you added a feature, check that you sought a universal structure first. If one belongs, the feature should land as a regular case of it, not as a one-off branch bolted onto the side.

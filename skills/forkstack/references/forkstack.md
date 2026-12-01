@@ -6,7 +6,7 @@ Use forkstack when the branches are pushed to a fork and the PRs go to its upstr
 
 1. Check that `gh auth status` succeeds. If it doesn't, ask the user to run `gh auth login`.
 2. Install the CLI if `forkstack` and `gh forkstack` are both missing: `gh extension install liangmiQwQ/gh-forkstack`, or `npm install -g forkstack`. Ask the user before installing.
-3. The user must sign in on https://forkstack.dev once. If a command fails asking for that, tell the user. You can't do it for them.
+3. The user must run `forkstack login` once and authorize the CLI in the browser. If a command fails asking for that, tell the user. You can't do it for them.
 
 forkstack expects the fork as the `origin` remote, and the upstream repository as `upstream`, or the fork's parent on GitHub. Pass `--fork <remote>` and `--upstream <remote>` when the remotes have other names.
 

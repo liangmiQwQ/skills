@@ -24,10 +24,10 @@
     },
     "forkstack": {
       "source": "liangmiQwQ/forkstack",
-      "commit": "7cf148e6176aa6226113a75cf21a2f5a7a10c8a1",
+      "commit": "5f8bd0cdcf5a78356b84efb163fe9cb101337dcb",
       "sourceType": "github",
       "skillPath": "skills/forkstack/SKILL.md",
-      "computedHash": "2bf38dcb4b48b55c1466ef4495463c4d0a77139a6bd604a5170115f8a41d9293"
+      "computedHash": "a851da0c0b15ff650ab847f9f0b8262649c6afa926fc7e3f428821fa5dae39a2"
     },
     "frontend-design": {
       "source": "anthropics/skills",

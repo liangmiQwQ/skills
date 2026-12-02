@@ -1,5 +1,5 @@
 ---
-name: forkstack
+name: stacked-prs
 description: Split work into stacked pull requests, where each branch builds on the one below it and becomes its own PR. Use when a change is too large for one PR, when the user asks for stacked PRs, or when a PR's comments mention forkstack. Covers GitHub's `gh stack` for branches in the upstream repository, and the `forkstack` CLI for branches in a fork.
 ---
 

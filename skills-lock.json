@@ -22,16 +22,9 @@
       "skillPath": "skills/creating-projects/SKILL.md",
       "computedHash": "fe3cdf9d8f50d62562b44683c63c534521364628c54cff8a0777ea1a16129bc9"
     },
-    "forkstack": {
-      "source": "liangmiQwQ/forkstack",
-      "commit": "5f8bd0cdcf5a78356b84efb163fe9cb101337dcb",
-      "sourceType": "github",
-      "skillPath": "skills/forkstack/SKILL.md",
-      "computedHash": "a851da0c0b15ff650ab847f9f0b8262649c6afa926fc7e3f428821fa5dae39a2"
-    },
     "frontend-design": {
       "source": "anthropics/skills",
-      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
       "sourceType": "github",
       "skillPath": "skills/frontend-design/SKILL.md",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c"
@@ -98,6 +91,13 @@
       "sourceType": "github",
       "skillPath": "skills/slidev/SKILL.md",
       "computedHash": "e16fe3f6e5c5d5ad1c156ca9250d89b455aed2663b9482e9dbdf59a4ea8c2364"
+    },
+    "stacked-prs": {
+      "source": "liangmiQwQ/forkstack",
+      "commit": "5ea3efceb555da7f2c213eccb07a0221775c72b0",
+      "sourceType": "github",
+      "skillPath": "skills/stacked-prs/SKILL.md",
+      "computedHash": "aa8a1e19b1441805c32cbbe2475fefa61e8d11e527413ddba3c99987d09653f4"
     },
     "test-doctor": {
       "source": "zerob13/skills",

@@ -1,6 +1,6 @@
 ---
 name: designing-ui
-description: As long as you are doing UI / style-related work, including in-app tip texts, you should load this skill
+description: As long as you are doing UI / style-related work, you should load this skill
 ---
 
 ## Design Principles

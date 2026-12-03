@@ -92,7 +92,7 @@
       "sourceType": "github"
     },
     "stacked-prs": {
-      "commit": "300b1e910bca0e473a4c72f809ba64d246c0e17d",
+      "commit": "4d8956884b46dd48b1c71e141d10c15e2d03e4cd",
       "computedHash": "29eff29004e9ea2ad3d15bafcb494056e62c670ac1c04df85340d410340f1c72",
       "skillPath": "skills/stacked-prs/SKILL.md",
       "source": "liangmiQwQ/forkstack",
@@ -113,7 +113,7 @@
       "sourceType": "github"
     },
     "use-vp-config": {
-      "commit": "93c4ef8688035c0df0caa6cdd8d7e90e75f7f958",
+      "commit": "e8f2cd9449b61d359785679b055e0d91b9011117",
       "computedHash": "22dd19f25216b7731d2acb238aa6facce46bbcf7e3a1ec617683f358bc963728",
       "skillPath": "skills/use-vp-config/SKILL.md",
       "source": "liangmiQwQ/vp-config",

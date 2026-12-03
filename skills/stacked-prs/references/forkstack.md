@@ -33,6 +33,7 @@ forkstack submit
 - Keep each branch one reviewable step. Commit each change to the branch it belongs to, not the top one.
 - The first own commit of a branch becomes its PR's title and description, so write it as one.
 - `forkstack submit` pushes every branch, opens the missing PRs, and links the stack. Run it again after any change. Add `--draft` for draft PRs.
+- You don't need `forkstack unstack` (or `gh forkstack unstack`) when a stack gains or loses PRs. Just run `forkstack submit`. It keeps the existing PRs and the stack's ID, and edits the comments on PRs that stay.
 - After changing a lower branch, run `forkstack rebase` to replay each branch above it onto the new one, then `forkstack submit`. Don't `git merge` the lower branch into the one above: edits that exist only in that merge can be lost when the stack is flattened.
 - After forkstack rebased the stack on GitHub, such as after a merge, run `forkstack sync` before changing anything. It pulls every branch, keeps local commits on top, pushes, and deletes merged branches.
 
@@ -41,7 +42,7 @@ forkstack submit
 | Command                                          | Use                                                       |
 | ------------------------------------------------ | --------------------------------------------------------- |
 | `forkstack view`                                 | See the stack, with each PR's state, checks and review    |
-| `forkstack submit`                               | Push the stack, open PRs and link them                    |
+| `forkstack submit`                               | Push the stack, open PRs, and link or update the stack    |
 | `forkstack rebase`                               | Rebase the stack onto the latest trunk and force-push it  |
 | `forkstack sync`                                 | Pull the stack from the fork, restack local commits, push |
 | `forkstack checkout <pr-url \| number \| id>`    | Fetch a stack and check out its top branch                |

@@ -43,3 +43,14 @@ Default to a flat, border-defined layout. Avoid decorative depth unless explicit
 - For **hero / landing sections**: load an expressive or display font freely — don't default to system fonts
 - For **application UI**: prefer a clean **sans-serif** that fits the project, not the default Inter look
 - Avoid mixing more than two font families in one view
+
+### 6. Keep Tip Texts Short
+
+Tips are the short helper texts under headings, fields, and buttons, or on empty pages. If a tip takes up more than about **1.8 lines** on screen, shorten it.
+
+- Cut what everybody already knows, and what the title, label, or button next to it already says
+- Keep the **why** that users would not guess, and any effect that would surprise them
+- If the detail still matters, move it to the docs and link to it
+- Leave confirm dialogs, errors, landing copy, and CLI help alone. This rule is only for tips
+
+For example, under a "Committer email" field, cut "Commits use this email". Keep "The noreply address keeps your email private".

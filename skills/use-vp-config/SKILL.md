@@ -83,7 +83,9 @@ export default liangmi().option([
 ])
 ```
 
-For React projects, the preset reads native `compiler` options on `@vitejs/plugin-react` and `@vitejs/plugin-react-swc`, plus literal Babel compiler plugin entries and Vite’s `reactCompilerPreset()`. With `plugins: [react()]`, the native compiler defaults to off even if `oxc-transform-react` is installed. When lazy plugins or dynamic options leave the native setting unknown, the project’s `oxc-transform-react` dependency provides a fallback. Direct dependencies on `babel-plugin-react-compiler` and `swc-plugin-react-compiler` can indicate independent compiler setups. Set `reactCompiler: true` or `false` in the root `.option()` declaration to override detection.
+For React projects, the preset reads `compiler` from `@vitejs/plugin-react` and `@vitejs/plugin-react-swc`. Void’s `voidReact` from `@void/react/plugin` forwards its nested `react` options, so `voidReact({ react: { compiler: true } })` enables the same lint rules as `react({ compiler: true })`. The preset also recognizes literal Babel compiler plugin entries and Vite’s `reactCompilerPreset()`.
+
+Calling `react()` or `voidReact()` leaves the native compiler off by default. If dynamic options or lazy plugins make the setting unknown, the preset falls back to the project’s `oxc-transform-react` dependency. Direct dependencies on `babel-plugin-react-compiler` and `swc-plugin-react-compiler` can indicate independent compiler setups. Set `reactCompiler: true` or `false` in the root `.option()` declaration to override detection.
 
 The exported types are `LiangmiConfig`, `UserConfigFunction`, `ConfigPart`, `DeclaredProject`, `ProjectFacts` and `ProjectTraits`.
 
@@ -125,9 +127,9 @@ The preset is strict, and `denyWarnings` is on, so warnings fail too. A migratio
 - Many reports are fixable. Run `vp check --fix` first, then fix the rest by hand.
 - Classes are an error (`max-classes-per-file: 0`). Prefer functions and plain objects.
 - `console` is an error, except in `cli` projects and script files. `**/*.config.ts` files allow default exports but not `console`.
-- Test files must be named `*.test.ts`. `*.spec.ts` files are linted as tests, but reported for their name.
+- Test files allow synchronous Node.js APIs and must be named `*.test.ts`. `*.spec.ts` files are linted as tests, but reported for their name.
 - File roles apply inside each project: `scripts/**`, `script/**` and top-level `*.ts` / `*.js` files are Node scripts.
-- `bin/**` is ignored.
+- Each project ignores its own top-level `bin/` directory.
 - Only `oxlint-disable` comments count. `eslint-disable` comments are ignored, so convert existing ones. Unused disable comments are reported. When a disable is justified, use `// oxlint-disable-next-line <rule> -- <reason>`.
 - Type checking runs inside lint. Type errors show up in `vp check`.
 

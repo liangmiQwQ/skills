@@ -22,14 +22,14 @@
       "sourceType": "github"
     },
     "frontend-design": {
-      "commit": "6e83444ffacecd38b93d1be8381967de84a427f6",
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
       "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
       "skillPath": "skills/frontend-design/SKILL.md",
       "source": "anthropics/skills",
       "sourceType": "github"
     },
     "global-projects": {
-      "commit": "6c769c5115f3f5c2f67a87deedd1337939fed01f",
+      "commit": "3328c6ba1ee0b3461805145a0fb8ae1785b705c4",
       "computedHash": "8939723cdc2c56cc89962275b48108278b217006d6c3e629ef4ef43d2af74586",
       "skillPath": "skills/global-projects/SKILL.md",
       "source": "liangmiQwQ/mo",
@@ -92,7 +92,7 @@
       "sourceType": "github"
     },
     "stacked-prs": {
-      "commit": "4d8956884b46dd48b1c71e141d10c15e2d03e4cd",
+      "commit": "810bf1030d2f9e57962562e2d27ed481d533a71e",
       "computedHash": "29eff29004e9ea2ad3d15bafcb494056e62c670ac1c04df85340d410340f1c72",
       "skillPath": "skills/stacked-prs/SKILL.md",
       "source": "liangmiQwQ/forkstack",
@@ -113,7 +113,7 @@
       "sourceType": "github"
     },
     "use-vp-config": {
-      "commit": "71d206263a2846da92a461e01b4cc22d3f950cec",
+      "commit": "cc2c37fa094ca1354a7cbbb0c885134c6ad14954",
       "computedHash": "7a7e629b7bd40335d6122b2ecb6b21390fcf43041b5206d6b6eb3cf396522496",
       "skillPath": "skills/use-vp-config/SKILL.md",
       "source": "liangmiQwQ/vp-config",

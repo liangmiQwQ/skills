@@ -20,19 +20,40 @@ A fork branch can't be the base of a PR in the upstream repository, so every PR 
 
 ## Build a stack
 
-forkstack reads the stack from git, so a stack is just branches created on top of each other:
+forkstack finds the stack from git history. Build each reviewable step on the branch below it.
 
 ```sh
 git switch -c refactor-parser main
 # commit the first step
 git switch -c parser-plugins
 # commit the second step
-forkstack submit
 ```
 
-- Keep each branch one reviewable step. Commit each change to the branch it belongs to, not the top one.
-- The first own commit of a branch becomes its PR's title and description, so write it as one.
-- `forkstack submit` pushes every branch, opens the missing PRs, and links the stack. Run it again after any change. Add `--draft` for draft PRs.
+## Submit a stack
+
+Check `forkstack submit --help` for `--dry-run` and `--body-file` before using them. Older versions may ignore unknown flags. Run `forkstack submit --dry-run` to check the remotes, branch order, existing PRs and stack link. Repeat `--exclude <branch>` to omit temporary branches. Keep the same flags when submitting, including `--draft` for draft PRs.
+
+For each new PR, read its own diff and write a separate title and description. Use `--body-file -` with a quoted heredoc so the shell leaves Markdown intact. The branch marker goes on its own line, followed immediately by the title. Include only new PRs.
+
+```sh
+forkstack submit --body-file - <<'PR_TEXT'
+<!-- forkstack: refactor-parser -->
+refactor: split the parser into modules
+
+Separate tokenization from parsing so plugins can extend either stage.
+
+<!-- forkstack: parser-plugins -->
+feat: load parser plugins
+
+Let callers register a tokenizer for a custom file format.
+PR_TEXT
+```
+
+You can also pass a Markdown file by path and check it with `forkstack submit --dry-run --body-file <path>`. Leave `--edit` to interactive users. Plain `forkstack submit` uses the first unique commit subject for each new title and leaves new descriptions empty.
+
+## Update a stack
+
+- Run `forkstack submit` to push updates to existing PRs. It preserves their titles and descriptions. If you added branches, supply descriptions for their new PRs with `--body-file`.
 - You don't need `forkstack unstack` (or `gh forkstack unstack`) when a stack gains or loses PRs. Just run `forkstack submit`. It keeps the existing PRs and the stack's ID, and edits the comments on PRs that stay.
 - After changing a lower branch, run `forkstack rebase` to replay each branch above it onto the new one, then `forkstack submit`. Don't `git merge` the lower branch into the one above: edits that exist only in that merge can be lost when the stack is flattened.
 - After forkstack rebased the stack on GitHub, such as after a merge, run `forkstack sync` before changing anything. It pulls every branch, keeps local commits on top, pushes, and deletes merged branches.

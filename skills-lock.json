@@ -78,8 +78,8 @@
       "sourceType": "github"
     },
     "security-audit": {
-      "commit": "b76cf16b6b6b9d386f37ca15dbc8b4d292c9a7f6",
-      "computedHash": "8a2e0659c09343699f95adc83ce94ea6aa591031b1c05a4e7e858aabca4791a7",
+      "commit": "d05123a4df6aff54011e84a9bb77e085e1314eed",
+      "computedHash": "721d0b5ba45832e70c0b2fe0e02f2880d337427d6950b270fe318004a3f68076",
       "skillPath": "skills/security-audit/SKILL.md",
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github"
@@ -92,8 +92,8 @@
       "sourceType": "github"
     },
     "stacked-prs": {
-      "commit": "e9dd1cdfb9fe9aef4fb890a65b9bec6d3d2797c5",
-      "computedHash": "29eff29004e9ea2ad3d15bafcb494056e62c670ac1c04df85340d410340f1c72",
+      "commit": "05b2d543dd2983a4eb2a2678cc4c46dafac54a47",
+      "computedHash": "fc1968e602c430934a411f8717b99cf7e72b77922f8f00d3d09d440c941ba5bf",
       "skillPath": "skills/stacked-prs/SKILL.md",
       "source": "liangmiQwQ/forkstack",
       "sourceType": "github"

@@ -7,6 +7,10 @@ description: Split work into stacked pull requests, where each branch builds on 
 
 A stack is a chain of branches on top of a trunk (usually `main`). Each branch builds on the one below it, becomes its own PR, and merges bottom to top. Stack a change when it splits into steps that can be reviewed one at a time, such as a refactor, then the feature that uses it.
 
+## Describe each PR
+
+Read the diff from the branch below to the current branch. For the bottom branch, compare against the trunk. Write a title and a short description explaining what this layer changes and why. Follow the upstream PR template when available. Don't copy commit messages into PR descriptions or repeat the changes in earlier layers.
+
 ## Keep the history linear
 
 Each branch should contain the branch below it, plus only its own commits, in a straight line. When a lower branch changes, start there and replay each branch above it. Don't merge the lower branch into the one above.

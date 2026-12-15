@@ -96,7 +96,7 @@
 
 const fs = require("fs");
 const path = require("path");
-const { execFileSync } = require("child_process");
+const { gitTarget, rethrowRefused } = require("../safe-git.cjs");
 const gate = require("../diff-review/gate.cjs");
 const units = require("./merge-units.cjs");
 const classes = require("../attack-classes.cjs");
@@ -267,7 +267,7 @@ const DEP_BUMP = /\b(bump|update|upgrade)s?\b[^:]*\b(packages?|dependenc|version
 const MANIFEST = /(^|\/)(package\.json|go\.(mod|sum)|Cargo\.toml|requirements[^/]*\.txt|pyproject\.toml|Gemfile|pom\.xml|build\.gradle(\.kts)?|[^/]*\.lock|\.nvmrc|\.node-version|\.tool-versions)$/;
 
 function gitText(repo, args) {
-  try { return execFileSync("git", ["-C", repo, ...args], { maxBuffer: 64 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] }).toString("utf8"); } catch (error) {
+  try { return gitTarget(repo, args, { maxBuffer: 64 * 1024 * 1024 }).toString("utf8"); } catch (error) {
     planner.gitStartWarning(error, "cross-unit");
     throw error;
   }
@@ -280,10 +280,14 @@ function gitText(repo, args) {
  */
 function historySeeds(repo) {
   let commits = 0;
-  try { commits = Number(gitText(repo, ["rev-list", "--count", "HEAD"]).trim()) || 0; } catch { return { commits: 0, seeds: [], reason: "not a git checkout" }; }
-  if (commits < 2) return { commits, seeds: [], reason: "no history (one commit)" };
+  try { commits = Number(gitText(repo, ["rev-list", "--count", "HEAD"]).trim()) || 0; } catch (error) { rethrowRefused(error); return { commits: 0, seeds: [], reason: "not a git checkout" }; }
+  if (commits < 2) {
+    let shallow = false;
+    try { shallow = gitText(repo, ["rev-parse", "--is-shallow-repository"]).trim() === "true"; } catch (error) { rethrowRefused(error); }
+    return { commits, seeds: [], reason: shallow ? "shallow clone" : "no history (one commit)" };
+  }
   let log;
-  try { log = gitText(repo, ["log", "--no-merges", "-i", "-E", `--grep=${FIX_GREP}`, "-n", String(HISTORY.scan), "--date=short", "--format=%H%x1f%ad%x1f%s%x1f%b%x1e"]); } catch { return { commits, seeds: [], reason: "git log failed" }; }
+  try { log = gitText(repo, ["log", "--no-merges", "-i", "-E", `--grep=${FIX_GREP}`, "-n", String(HISTORY.scan), "--date=short", "--format=%H%x1f%ad%x1f%s%x1f%b%x1e"]); } catch (error) { rethrowRefused(error); return { commits, seeds: [], reason: "git log failed" }; }
   const candidates = [];
   log.split("\x1e").forEach((record, order) => {
     const [sha, date, subject = "", body = ""] = record.replace(/^\n+/, "").split("\x1f");
@@ -294,13 +298,18 @@ function historySeeds(repo) {
   // The strongest first; among equals, the most recent.
   candidates.sort((a, b) => b.score - a.score || a.order - b.order);
   const seeds = [];
+  let missing = 0;
   for (const c of candidates.slice(0, HISTORY.tries)) {
     if (seeds.length >= HISTORY.commits) break;
-    const files = gitText(repo, ["show", "--format=", "--name-only", "-z", c.sha]).split("\0").filter(Boolean);
+    // A show fails on a missing object (a partial clone): the commit is not a seed.
+    let files;
+    try { files = gitText(repo, ["show", "--format=", "--name-only", "-z", c.sha]).split("\0").filter(Boolean); } catch (error) { rethrowRefused(error); missing += 1; continue; }
     const code = files.filter((f) => planner.roleOfPath(f).review && !MANIFEST.test(f));
     if (!code.length) continue;
     const diff = [];
-    for (const line of gitText(repo, ["show", "--format=", "--no-color", "--unified=1", c.sha, "--", ...code.slice(0, HISTORY.files)]).split("\n")) {
+    let shown;
+    try { shown = gitText(repo, ["show", "--format=", "--no-color", "--unified=1", c.sha, "--", ...code.slice(0, HISTORY.files)]); } catch (error) { rethrowRefused(error); missing += 1; continue; }
+    for (const line of shown.split("\n")) {
       if (diff.length >= HISTORY.diffLines) break;
       if (line.startsWith("+++ ")) diff.push(`file ${line.replace(/^\+\+\+ (b\/)?/, "")}`);
       else if (/^(@@|[+-])/.test(line) && !line.startsWith("--- ")) diff.push(line.slice(0, HISTORY.line));
@@ -310,7 +319,7 @@ function historySeeds(repo) {
       ...(c.body.trim() ? { message: c.body.replace(/\s+/g, " ").trim().slice(0, HISTORY.body) } : {}),
       files: code.slice(0, HISTORY.files).join(", ") + (code.length > HISTORY.files ? `, and ${code.length - HISTORY.files} more` : ""), diff } });
   }
-  return { commits, seeds, reason: seeds.length ? null : "no commit names a security fix" };
+  return { commits, seeds, reason: seeds.length ? null : missing ? `git show failed for ${missing} commits that name a security fix (a partial clone with missing objects?)` : "no commit names a security fix" };
 }
 
 // Lens 3: the security properties that the documents of the repository state.
@@ -715,16 +724,27 @@ function writeEntry(opts) {
   return 0;
 }
 
+// The severity of a finding for the variant search: the severity of the second check when it gives one.
+const variantSeverityOf = (f) => gate.SEVERITIES.indexOf(f.check && gate.SEVERITIES.includes(f.check.severity) ? f.check.severity : f.severity);
+
+/**
+ * The findings that need a variant search (UNIT-REVIEW.md, `Variant search`): a confirmed finding of severity `floor` or
+ * above, or a high or critical one that the second check did not read; the severity of the check counts. The final
+ * report uses the same rule to name a variant search that did not run as a gap.
+ */
+function variantFindings(findings, floor = VARIANTS.severity) {
+  const min = gate.SEVERITIES.indexOf(floor);
+  if (min < 0) throw new Error("--variant-severity: critical, high, medium, or low");
+  return findings.filter((f) => variantSeverityOf(f) >= min
+    && (f.check ? f.check.verdict === "confirmed" : variantSeverityOf(f) >= gate.SEVERITIES.indexOf("high")));
+}
+
 function writeVariants(opts) {
   const report = readJson(opts.report, "report");
   const plan = opts.plan ? readJson(opts.plan, "plan") : { units: [] };
-  const floor = gate.SEVERITIES.indexOf(opts.variantSeverity);
-  if (floor < 0) throw new Error("--variant-severity: critical, high, medium, or low");
   const all = [...(report.findings || []), ...knownFindings(opts)];
-  // A confirmed finding, or a high or critical one that the second check did not read; the severity of the check counts.
-  const severity = (f) => gate.SEVERITIES.indexOf(f.check && gate.SEVERITIES.includes(f.check.severity) ? f.check.severity : f.severity);
-  const eligible = all.filter((f) => severity(f) >= floor
-    && (f.check ? f.check.verdict === "confirmed" : severity(f) >= gate.SEVERITIES.indexOf("high")));
+  const severity = variantSeverityOf;
+  const eligible = variantFindings(all, opts.variantSeverity);
   const chosen = eligible.map((f, order) => ({ f, order }))
     .sort((a, b) => severity(b.f) - severity(a.f) || gate.CONFIDENCES.indexOf(b.f.confidence) - gate.CONFIDENCES.indexOf(a.f.confidence) || a.order - b.order)
     .slice(0, opts.maxVariants).map((x) => x.f);
@@ -740,7 +760,7 @@ function writeVariants(opts) {
     index.push({ name, items: [], source: f.id });
   });
   const reason = chosen.length ? null : `no confirmed finding of severity ${opts.variantSeverity} or above and no unchecked high or critical finding`;
-  fs.writeFileSync(path.join(opts.out, "items.json"), `${JSON.stringify({ version: 1, kind: "variants", ...(reason ? { reason } : {}), known: opts.known.map((x) => path.resolve(x)), report: path.resolve(opts.report), context: opts.context.map((d) => ({ name: contextName(d), dir: path.resolve(d) })), packets: index }, null, 2)}\n`);
+  fs.writeFileSync(path.join(opts.out, "items.json"), `${JSON.stringify({ version: 1, kind: "variants", severity: opts.variantSeverity, ...(reason ? { reason } : {}), known: opts.known.map((x) => path.resolve(x)), report: path.resolve(opts.report), context: opts.context.map((d) => ({ name: contextName(d), dir: path.resolve(d) })), packets: index }, null, 2)}\n`);
   process.stderr.write(`cross-unit: ${index.length} variant prompt${index.length === 1 ? "" : "s"}, one for each confirmed finding of severity ${opts.variantSeverity} or above and each unchecked high or critical finding${eligible.length > chosen.length ? `; ${eligible.length - chosen.length} more over the limit of ${opts.maxVariants} (--max-variants)` : ""} (${opts.out})\n`);
   return 0;
 }
@@ -908,7 +928,7 @@ function depSourceCommands(plan, depsFile, deps, repo) {
   const dir = path.dirname(path.resolve(depsFile));
   const src = (deps.sources && deps.sources.dir) || path.join(dir, "src");
   // scan-deps.cjs records the decision of the user on symbolic links in deps.json: the commands carry it.
-  const base = ["node", path.join(__dirname, "..", "deps", "scan-deps.cjs"), "--repo", path.resolve(repo || deps.repo || "."), ...(deps.accept_symlinks === true ? ["--accept-symlinks"] : [])];
+  const base = ["node", path.join(__dirname, "..", "deps", "scan-deps.cjs"), "--repo", path.resolve(repo || deps.repo || "."), ...targetFiles.linkFlag(deps.accept_symlinks === true, deps.skip_symlinks === true)];
   const named = [...new Set(plan.recommended.map((e) => e.package))].flatMap((n) => ["--fetch-package", n]);
   return { sources: src, sizes: [...base, "--out", path.join(dir, "sizes"), "--sizes", ...named, "--yes"].map(shellWord).join(" "),
     fetch: [...base, "--out", path.join(dir, "round2"), "--fetch-sources", src, ...named, "--yes"].map(shellWord).join(" ") };
@@ -1040,10 +1060,17 @@ function writeDepParsers(opts) {
   if (missing.length) {
     const dir = path.dirname(path.resolve(opts.depParsers));
     const named = missing.flatMap((n) => ["--fetch-package", n]);
-    const base = ["node", path.join(__dirname, "..", "deps", "scan-deps.cjs"), "--repo", path.resolve(opts.repo), ...(deps.accept_symlinks === true || targetFiles.linksAccepted(plan) ? ["--accept-symlinks"] : [])];
+    const base = ["node", path.join(__dirname, "..", "deps", "scan-deps.cjs"), "--repo", path.resolve(opts.repo), ...linkChoice(plan, deps)];
     process.stderr.write(`cross-unit: next: the source of ${missing.join(", ")} is not in a --context directory. The agent then reads only the use. Fetching is optional: ask the user, with the sizes:\n  ${[...base, "--out", path.join(dir, "sizes"), "--sizes", ...named, "--yes"].map(shellWord).join(" ")}\n  ${[...base, "--out", path.join(dir, "parsers"), "--fetch-sources", (deps.sources && deps.sources.dir) || path.join(dir, "src"), ...named, "--yes"].map(shellWord).join(" ")}\nThen write the prompts again with --context <that --fetch-sources directory>.\n`);
   }
   return 0;
+}
+
+/** The link flag for printed scan-deps commands: the decision of plan.json first, else that of deps.json. */
+function linkChoice(plan, deps) {
+  const fromPlan = targetFiles.linksAccepted(plan) || targetFiles.linksSkipped(plan);
+  return fromPlan ? targetFiles.linkFlag(targetFiles.linksAccepted(plan), targetFiles.linksSkipped(plan))
+    : targetFiles.linkFlag(deps.accept_symlinks === true, deps.skip_symlinks === true);
 }
 
 function writePackets(opts) {
@@ -1388,4 +1415,4 @@ function main(argv) {
 if (require.main === module) process.exitCode = main(process.argv.slice(2));
 
 module.exports = { ADVISORIES, CHAINS, advisorySeverity, chosenAdvisories, writeChains, DEP_PARSERS, DEP_SOURCES, dependencySources, fetchablePackages, depSourceCommands, depSourceLines, formOutliers, sourceDirs, namedPackages, packageIndex, parserCandidates, replyFiles, writeDepParsers, writeDepSources,
-  ENTRY_GROUPS, ENTRY_UNITS, HISTORY, INVARIANTS, VARIANTS, advisoryItems, historySeeds, statedInvariants, spreadItems, writeHistory, ENTRY_MARKER, entryGroups, writeEntry, writeVariants, DATA_MARKER, LIFECYCLE_CLASSES, LIFECYCLE_MARKER, classBlock, lifecycleClasses, writeLifecycle, EXIT_MISSING, LINE, chunk, collectItems, itemBlocks, mergeReplies, parseArgs, renderPacket, unresolvedItems, writePackets };
+  ENTRY_GROUPS, ENTRY_UNITS, HISTORY, INVARIANTS, VARIANTS, variantFindings, advisoryItems, historySeeds, statedInvariants, spreadItems, writeHistory, ENTRY_MARKER, entryGroups, writeEntry, writeVariants, DATA_MARKER, LIFECYCLE_CLASSES, LIFECYCLE_MARKER, classBlock, lifecycleClasses, writeLifecycle, EXIT_MISSING, LINE, chunk, collectItems, itemBlocks, mergeReplies, parseArgs, renderPacket, unresolvedItems, writePackets };

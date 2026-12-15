@@ -53,7 +53,7 @@ const fs = require("fs");
 const path = require("path");
 const classes = require("../attack-classes.cjs");
 const gate = require("../diff-review/gate.cjs");
-const { scopeParts, scopeText } = require("./plan-units.cjs");
+const { SHALLOW_NOTE, checkoutGaps, scopeParts, scopeText } = require("./plan-units.cjs");
 const targetFiles = require("../target-files.cjs");
 
 const BASELINE_VERSION = 1;
@@ -439,7 +439,8 @@ function merge(opts) {
     second_check: Boolean(opts.verdicts),
   };
   const result = { version: BASELINE_VERSION, health, commit: plan.commit || null, scope: plan.scope || [], threat_model: plan.threat_model || null,
-    ...(targetFiles.linksAccepted(plan) ? { symlinks: { accepted: true, links: Array.isArray(plan.symlinks.links) ? plan.symlinks.links.length : 0 } } : {}), summary, units, findings, not_seen_again: notSeenAgain, leads: openLeads, open, notes };
+    ...(targetFiles.linkSummary(plan.symlinks) ? { symlinks: targetFiles.linkSummary(plan.symlinks) } : {}),
+    ...(plan.checkout && typeof plan.checkout === "object" ? { checkout: plan.checkout } : {}), summary, units, findings, not_seen_again: notSeenAgain, leads: openLeads, open, notes };
   const files = {};
   for (const [file, record] of Object.entries(plan.files)) if (!failed.has(record.unit)) files[file] = { blob: record.blob, unit: record.unit };
   const baseline = {
@@ -480,7 +481,11 @@ function renderReport(result, showLow = "high") {
   const steps = [h.second_check ? null : "the second check", "the cross-unit pass"].filter(Boolean);
   lines.push(`- Not in this report: ${steps.join(", ")}, and the other steps of \`Choose a workflow\` in SKILL.md. Each has its own report.`);
   lines.push(`- Commit: ${result.commit ? code(result.commit) : "not known"}. Scope: ${scopeText(result.scope, code)}.`);
-  if (result.symlinks && result.symlinks.links > 0) lines.push(`- ${result.symlinks.links} symbolic links followed with --accept-symlinks (user decision).`);
+  if (targetFiles.linkReport(result.symlinks)) lines.push(`- ${targetFiles.linkReport(result.symlinks)}.`);
+  // The code that the checkout does not hold (plan.json `checkout`): the final report names each one as a gap. A
+  // shallow clone is a note only.
+  for (const gap of checkoutGaps(result.checkout)) lines.push(`- ${gap}`);
+  if (result.checkout && result.checkout.shallow === true) lines.push(`- ${SHALLOW_NOTE}`);
   lines.push(`- Units: ${summary.units.total}. Reviewed in this audit: ${summary.units.reviewed}. Carried over from the baseline: ${summary.units.carried}. Not reviewed: ${summary.units.failed}.`);
   lines.push(`- Severity: ${gate.SEVERITIES.slice().reverse().map((s) => `${s} ${summary.by_severity[s]}`).join(", ")}.`);
   if (!result.threat_model) lines.push("- The repository has no threat model file. Each reviewer inferred the attackers from the code.");

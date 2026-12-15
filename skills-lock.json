@@ -1,7 +1,7 @@
 {
   "skills": {
     "antfu-issue-triage": {
-      "commit": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+      "commit": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
       "computedHash": "fdfc66c1428f7b2286b29e97efdee85d8a8b6598238e24b9729dd0a6310d5cf8",
       "skillPath": "skills/antfu-issue-triage/SKILL.md",
       "source": "antfu/skills",
@@ -57,42 +57,42 @@
       "sourceType": "github"
     },
     "nitro": {
-      "commit": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+      "commit": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
       "computedHash": "ace89f8710836f13c59b7c6b1a272fa8039a0bf0b48c13322c382c68e6b77b7b",
       "skillPath": "skills/nitro/SKILL.md",
       "source": "antfu/skills",
       "sourceType": "github"
     },
     "nuxt": {
-      "commit": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+      "commit": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
       "computedHash": "4c10d4e793c1d7f4308a3b66930d55d6531224ea887ae29d9bcc946cea2c8081",
       "skillPath": "skills/nuxt/SKILL.md",
       "source": "antfu/skills",
       "sourceType": "github"
     },
     "pinia": {
-      "commit": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+      "commit": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
       "computedHash": "4aaaee39fcaa853a2bcdd6105cf22f4237ff0ad56899f53d59fca5b8e39f9058",
       "skillPath": "skills/pinia/SKILL.md",
       "source": "antfu/skills",
       "sourceType": "github"
     },
     "security-audit": {
-      "commit": "d05123a4df6aff54011e84a9bb77e085e1314eed",
-      "computedHash": "721d0b5ba45832e70c0b2fe0e02f2880d337427d6950b270fe318004a3f68076",
+      "commit": "8304034de403082b389a20eeef0e19ad4bc2078c",
+      "computedHash": "df0d54d306c357ffbca083c3a88f8344086636c4a3affedb40eddabea4bd2aac",
       "skillPath": "skills/security-audit/SKILL.md",
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github"
     },
     "slidev": {
-      "commit": "9e4e4dd315093abcd3067f409146c758b7712bba",
-      "computedHash": "be3dbb4e7e4cf2fc689baaface85c71beb4a6d757f04aa43840e209253f9799a",
+      "commit": "2053c004c1bc0ad81b2ea29c5e006087b0315923",
+      "computedHash": "01db94379f3a95fa7fd2daec645aff8e06f173ffc5c9424e96b4e1b4ac755af5",
       "skillPath": "skills/slidev/SKILL.md",
       "source": "slidevjs/slidev",
       "sourceType": "github"
     },
     "stacked-prs": {
-      "commit": "05b2d543dd2983a4eb2a2678cc4c46dafac54a47",
+      "commit": "535da0d6fa624d6aa077b1752143e0bf615eefe4",
       "computedHash": "fc1968e602c430934a411f8717b99cf7e72b77922f8f00d3d09d440c941ba5bf",
       "skillPath": "skills/stacked-prs/SKILL.md",
       "source": "liangmiQwQ/forkstack",
@@ -106,7 +106,7 @@
       "sourceType": "github"
     },
     "unocss": {
-      "commit": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+      "commit": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
       "computedHash": "fa1fc7017b1c0021febc4892d1ae82b95b65d263ccd3b516af5cfce712c503df",
       "skillPath": "skills/unocss/SKILL.md",
       "source": "antfu/skills",
@@ -120,14 +120,14 @@
       "sourceType": "github"
     },
     "vitepress": {
-      "commit": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+      "commit": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
       "computedHash": "2a3929e4623d827a084c90d33d1ce32a6a8467e97fe39236207a32f78313a2c2",
       "skillPath": "skills/vitepress/SKILL.md",
       "source": "antfu/skills",
       "sourceType": "github"
     },
     "vitest": {
-      "commit": "816b8d1a39fb785ebfc3a4f37fa0f3eab759e2eb",
+      "commit": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
       "computedHash": "bd95e41d66d76da9008893c9bc48c30f0a68f352cd2b00017767f5e4c129501d",
       "skillPath": "skills/vitest/SKILL.md",
       "source": "antfu/skills",

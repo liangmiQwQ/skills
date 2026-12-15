@@ -31,6 +31,7 @@
  *   --accept-symlinks       with --head WORKTREE: read a threat model file that is a symbolic link (also a link that
  *                           leaves the repository). Only when the user agreed; CI does not set it. A changed file that
  *                           is a link is always shown as its link text, never as the file that it names
+ *   --skip-symlinks         the other answer: read no link (the default of this script, which never stops for links)
  *   --write-host-instructions
  *                           write instructions.host.md next to this script and stop (see hostInstructions below)
  *   --help                  print this text
@@ -51,7 +52,7 @@ const orgContext = require("../org-context.cjs");
 const targetFiles = require("../target-files.cjs");
 const gate = require("./gate.cjs");
 const crypto = require("crypto");
-const { execFileSync } = require("child_process");
+const { GitRefused, gitTarget } = require("../safe-git.cjs");
 
 const PACKET_VERSION = 1;
 const EXIT_NOTHING_TO_REVIEW = 10;
@@ -126,7 +127,7 @@ function parseArgs(argv) {
   };
   const flags = {
     "--no-merge-base": ["mergeBase", false], "--no-line-numbers": ["lineNumbers", false],
-    "--write-host-instructions": ["writeHostInstructions", true], "--accept-symlinks": ["acceptSymlinks", true],
+    "--write-host-instructions": ["writeHostInstructions", true], "--accept-symlinks": ["acceptSymlinks", true], "--skip-symlinks": ["skipSymlinks", true],
   };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -147,6 +148,7 @@ function parseArgs(argv) {
     if (!/^\d{1,9}$/.test(opts[key])) throw new UsageError(`${flag} needs a non-negative integer`);
     opts[key] = Number(opts[key]);
   }
+  try { targetFiles.checkLinkChoice(opts); } catch (error) { throw new UsageError(error.message); }
   return opts;
 }
 
@@ -154,17 +156,27 @@ function hasOwn(value, key) {
   return Object.prototype.hasOwnProperty.call(value, key);
 }
 
+// The git output that parseDiff reads, whatever the user configuration says.
+// diff.srcPrefix and diff.dstPrefix are git 2.45+; an older git ignores them.
+const OUTPUT_CONFIG = [["core.quotepath", "off"], ["color.ui", "false"], ["color.diff", "false"], ["diff.mnemonicPrefix", "false"], ["diff.noprefix", "false"],
+  ["diff.relative", "false"], ["diff.srcPrefix", "a/"], ["diff.dstPrefix", "b/"]];
+// The stderr of git when an object of a partial clone is missing (safe-git.cjs stops the lazy fetch).
+const PARTIAL_CLONE = /lazy fetching disabled|from promisor remote/;
+
 function makeGit(repo) {
   return function git(args, { allowFail = false, raw = false } = {}) {
     try {
-      const out = execFileSync("git", ["-c", "core.quotepath=off", "-c", "color.ui=false", "-c", "diff.mnemonicPrefix=false", "-c", "diff.noprefix=false", "-c", "diff.relative=false", ...args], {
-        cwd: repo, maxBuffer: LIMITS.gitOutputBytes, stdio: ["ignore", "pipe", "pipe"],
-        env: { ...process.env, GIT_TERMINAL_PROMPT: "0", GIT_OPTIONAL_LOCKS: "0", LC_ALL: "C" },
+      const out = gitTarget(repo, args, {
+        maxBuffer: LIMITS.gitOutputBytes, stdio: ["ignore", "pipe", "pipe"], env: { LC_ALL: "C" }, config: OUTPUT_CONFIG,
       });
       return raw ? out : out.toString("utf8");
     } catch (error) {
+      if (error instanceof GitRefused) throw new UsageError(error.message);
+      const stderr = error.stderr ? error.stderr.toString("utf8") : "";
+      // Also for allowFail: a missing object is not a missing file.
+      if (PARTIAL_CLONE.test(stderr)) throw new UsageError("the clone is partial (missing objects); audit a full clone");
       if (allowFail) return null;
-      const detail = error.stderr ? error.stderr.toString("utf8").trim().split("\n")[0] : error.message;
+      const detail = stderr ? stderr.trim().split("\n")[0] : error.message;
       throw new UsageError(`git ${args.slice(0, 3).join(" ")} failed: ${detail}`);
     }
   };
@@ -619,7 +631,7 @@ function build(opts) {
     else warnings.push("no merge base found (shallow clone?); the diff is base..head and can include changes from the target branch");
   }
   const range = worktree ? [from] : [from, headSha];
-  const diffText = git(["diff", "--no-ext-diff", "--no-textconv", "-M", `-U${opts.context}`, ...range, "--"]);
+  const diffText = git(["diff", "-M", `-U${opts.context}`, ...range, "--"]);
   const files = parseDiff(diffText);
   if (worktree) {
     // `git diff <base>` does not list a new file that is not staged.

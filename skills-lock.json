@@ -78,14 +78,14 @@
       "sourceType": "github"
     },
     "security-audit": {
-      "commit": "8304034de403082b389a20eeef0e19ad4bc2078c",
-      "computedHash": "df0d54d306c357ffbca083c3a88f8344086636c4a3affedb40eddabea4bd2aac",
+      "commit": "4962e71e5c0b42d92a98cf14803f55e9be80c5e4",
+      "computedHash": "e162db78ea7bf7fd25247da8aa62d3740f24b1e12bdbf48c68ae81abc4b31a94",
       "skillPath": "skills/security-audit/SKILL.md",
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github"
     },
     "slidev": {
-      "commit": "2053c004c1bc0ad81b2ea29c5e006087b0315923",
+      "commit": "8bb885be1aa46f4f8ed0cae790d325f17d3008f9",
       "computedHash": "01db94379f3a95fa7fd2daec645aff8e06f173ffc5c9424e96b4e1b4ac755af5",
       "skillPath": "skills/slidev/SKILL.md",
       "source": "slidevjs/slidev",

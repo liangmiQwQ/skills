@@ -78,21 +78,21 @@
       "sourceType": "github"
     },
     "security-audit": {
-      "commit": "4962e71e5c0b42d92a98cf14803f55e9be80c5e4",
-      "computedHash": "e162db78ea7bf7fd25247da8aa62d3740f24b1e12bdbf48c68ae81abc4b31a94",
+      "commit": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9",
+      "computedHash": "600abc7328acb829117e9abfea6b8a63b1da791b5acb53d7a695bc0b5918a41a",
       "skillPath": "skills/security-audit/SKILL.md",
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github"
     },
     "slidev": {
-      "commit": "8bb885be1aa46f4f8ed0cae790d325f17d3008f9",
+      "commit": "5bbb54da59e6729da04a6e79632f45840879ee9b",
       "computedHash": "01db94379f3a95fa7fd2daec645aff8e06f173ffc5c9424e96b4e1b4ac755af5",
       "skillPath": "skills/slidev/SKILL.md",
       "source": "slidevjs/slidev",
       "sourceType": "github"
     },
     "stacked-prs": {
-      "commit": "535da0d6fa624d6aa077b1752143e0bf615eefe4",
+      "commit": "dc27962f35149b5d3975bb006a7fd83e2ddb846e",
       "computedHash": "fc1968e602c430934a411f8717b99cf7e72b77922f8f00d3d09d440c941ba5bf",
       "skillPath": "skills/stacked-prs/SKILL.md",
       "source": "liangmiQwQ/forkstack",

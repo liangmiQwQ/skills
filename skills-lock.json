@@ -78,8 +78,8 @@
       "sourceType": "github"
     },
     "security-audit": {
-      "commit": "0f8d276b99c3d6ad50bd37c919d8ee76f92c5ba9",
-      "computedHash": "600abc7328acb829117e9abfea6b8a63b1da791b5acb53d7a695bc0b5918a41a",
+      "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+      "computedHash": "df23e2827245d1e3128c698319ab88fbda0837053ba5d91ef08df8e4bb3211f7",
       "skillPath": "skills/security-audit/SKILL.md",
       "source": "cloudflare/security-audit-skill",
       "sourceType": "github"

@@ -85,7 +85,7 @@
       "sourceType": "github"
     },
     "slidev": {
-      "commit": "d4f424fa62694a1e6f4156a68e0db55ec0b46010",
+      "commit": "d6246eaf5087668cffa4756c9efa723a64fe4e96",
       "computedHash": "68d1cf69bbde5d271f1566a11687c1e8457b23fba147a68c2383e57318fc809b",
       "skillPath": "skills/slidev/SKILL.md",
       "source": "slidevjs/slidev",

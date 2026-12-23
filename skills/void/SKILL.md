@@ -15,27 +15,53 @@ Choose the relevant page under that docs root.
   Use `guide/pages-routing/` for Void Pages or `integrations/frameworks/` for framework integrations.
 - Use `reference/api.md` for public `void` and `@void/*` imports and `reference/config.md`
   for authored settings. Feature guides live under `guide/`.
+- See `guide/auth.md#4-sign-out` for how the Void auth client clears page data and reloads other Pages tabs after a session change.
 - For live updates, read `guide/live.md`. Use `connectLiveStream()`'s `onStatus` for the shared stream and `subscribe()`'s `onStatus` for one topic.
+- For one Void app calling another, read `guide/calling-another-app.md`. Use `callApp()` from
+  `void/apps` with `apps` and `callers` in `void.config.ts`, not a public endpoint, a shared
+  secret or an Access service token.
+  To show another app's live topics, relay them with `defineLiveStream({ relay })` rather than
+  polling or copying them. For a separate upstream stream per viewer with their own credentials,
+  see `forwardLiveStream` in `guide/live.md`.
 - To keep an existing module Worker and its router on direct Cloudflare deploys, use `cloudflare.main` with no framework or Void backend. See `integrations/cloudflare.md`.
 - For named RPC entrypoints in a Void Worker, use `worker.exports.ts` as described in `integrations/cloudflare.md`.
 - For static files and Worker routing on Cloudflare, see `guide/edge/static-assets.md`.
   Void can serve copied public files directly. Use middleware or a route when server code must run.
+- To scope a global middleware file to a path or section, export a literal `paths` array. See `guide/server-routing.md#protecting-a-pages-section`.
 - For tests, read `guide/testing.md`. Import `createTestEnv()` from `void/testing` for functions
   that need local bindings or a test user. For HTTP requests through middleware, routes,
   pages or Better Auth, run `vp build` first and use `createTestApp()` from `void/testing`.
   Use a Cloudflare Worker build, including Pages with prerendering. Supply required values
   in `vars`, including a test `DATABASE_URL` for PostgreSQL or MySQL. Read `app.url` and
   `app.env` again after each reset. Void doesn't migrate or reset external databases.
+- To search an app's own content, read `guide/ai-search.md`. Declare
+  `cloudflare.ai_search_namespaces` and open indexes with `openSearchInstance()` from
+  `void/ai-search`. Keep `$in` filters to 40 values: above that a hybrid search silently drops
+  its keyword matches. Check results against the database before showing private content.
+- To limit how often a user can call a route, read `guide/rate-limiting.md`. Declare
+  `cloudflare.ratelimits` and call `limit({ key })`. It works on Cloudflare and Void platforms.
+- To record events, read `guide/analytics-engine.md`. For video thumbnails and clips, read
+  `guide/video.md`. To search the web, read `guide/ai.md#web-search`.
+- To run code a user or a model wrote, read `guide/dynamic-workers.md`. Always set
+  `globalOutbound: null`, and never pass the code your whole `c.env`.
 - For per-request state, read `guide/request-state.md`. Use `requestLocal()` from `void`, not
   `authContext` or a new `AsyncLocalStorage`.
+- Global middleware and routes don't run for cron jobs or queue batches. Put their logging or
+  timing in the handler. See `guide/jobs.md#logging-and-timing`.
 - For work a response shouldn't wait for, use `waitUntil()` from `void`, which works on every
   target and in tests. See `guide/server-routing.md#background-work`.
 - For a Content Security Policy, set `csp` in `void.config.ts` and pass `useNonce()` to inline
   `<style>` or `<script>` tags in components. See `guide/pages-routing/content-security-policy.md`.
+- Before changing a column on a D1 table that other tables reference, read "Table rebuilds on D1" in
+  `reference/cli/database.md`. Generate the migration with `void db generate`. Don't write the
+  rebuild yourself: dropping a referenced table on D1 deletes rows in the tables below it. When Void
+  refuses a pending migration for this, don't delete the file until you know no database applied it.
 - To defer updates to active Durable Objects on direct Cloudflare deployments, see `guide/durable-state.md` for `cloudflare.durable_objects.code_update_strategy`.
 - Find the command group in `reference/cli.md` and read its page for syntax and target.
-  Use the Void CLI for Cloudflare operations. See `guide/deployment.md` for app deploys and
-  `guide/self-hosted-platform.md` for platform installation and recovery.
+  Use the Void CLI for Cloudflare operations. See `guide/deployment.md` for app deploys.
+  For a team platform, see `guide/self-hosted-platform.md` for the Void browser installer.
+  In `guide/platform/installation/`, check `prerequisites.md` and `credentials.md` for either
+  method. Use `cli.md` for terminal setup, `ci.md` for automation, and `maintenance.md` for recovery.
 
 Respect the app's saved deployment destination. A Void platform requires an explicit
 `void connect <url>`. Follow the documented one-time target workflow when deploying

@@ -1,0 +1,4 @@
+interface:
+  display_name: 'Orchestral Concert Video'
+  short_description: 'Arrange, edit, and review simulated orchestral performances'
+  default_prompt: 'Use $orchestral-concert-video to turn my supplied music and concert footage into a convincing orchestral performance and review the finished cut.'

@@ -15,13 +15,13 @@ Requires `vite-plus@1.0.0` or later. Vite+ docs: `node_modules/vite-plus/docs` o
 
 Each project gets traits. Every trait comes from a committed file:
 
-| Trait                         | Comes from                                                      | Changes                                                         |
-| ----------------------------- | --------------------------------------------------------------- | --------------------------------------------------------------- |
-| `lib`                         | `exports` in `package.json`                                     | pack: `.d.ts` via tsgo, fixed extensions, refined `exports`     |
-| `cli`                         | `bin` in `package.json`                                         | pack: Node target, minified. lint: `console`, `process.exit` ok |
-| `node`                        | `bin` in `package.json`, or `"node"` in tsconfig `types`        | lint: Node globals and rules. test: `node` environment          |
-| `browser`                     | `index.html` next to `package.json`, or `DOM` in tsconfig `lib` | lint: browser rules. test: `happy-dom` / `jsdom` if installed   |
-| `react`, `vue`, `tailwindcss` | Any dependency field in `package.json`                          | lint: component rules. fmt: JSX quotes, class sorting           |
+| Trait                         | Comes from                                                         | Changes                                                         |
+| ----------------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------- |
+| `lib`                         | `exports` in `package.json`, unless empty or only `./package.json` | pack: `.d.ts` via tsgo, fixed extensions, refined `exports`     |
+| `cli`                         | `bin` in `package.json`                                            | pack: Node target, minified. lint: `console`, `process.exit` ok |
+| `node`                        | `bin` in `package.json`, or `"node"` in tsconfig `types`           | lint: Node globals and rules. test: `node` environment          |
+| `browser`                     | `index.html` next to `package.json`, or `DOM` in tsconfig `lib`    | lint: browser rules. test: `happy-dom` / `jsdom` if installed   |
+| `react`, `vue`, `tailwindcss` | Any dependency field in `package.json`                             | lint: component rules. fmt: JSX quotes, class sorting           |
 
 `node` and `browser` are independent. A project can have both, or neither (then it gets no `test` environment and no runtime rules).
 
@@ -125,7 +125,6 @@ In a workspace, member entries include the path, like `liangmi/packages/cli/reac
 The preset is strict, and `denyWarnings` is on, so warnings fail too. A migration usually brings a wave of new reports. Fix the code first. Don't turn rules off in bulk without asking the user.
 
 - Many reports are fixable. Run `vp check --fix` first, then fix the rest by hand.
-- Classes are an error (`max-classes-per-file: 0`). Prefer functions and plain objects.
 - `console` is an error, except in `cli` projects and script files. `**/*.config.ts` files allow default exports but not `console`.
 - Test files allow synchronous Node.js APIs and must be named `*.test.ts`. `*.spec.ts` files are linted as tests, but reported for their name.
 - File roles apply inside each project: `scripts/**`, `script/**` and top-level `*.ts` / `*.js` files are Node scripts.

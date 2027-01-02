@@ -29,7 +29,7 @@
       "sourceType": "github"
     },
     "global-projects": {
-      "commit": "aab0476e08b17318be83f97b25b202b5ad1296a4",
+      "commit": "db2fd837dbe7c13d2fcae88bbf3539a9d7451748",
       "computedHash": "8939723cdc2c56cc89962275b48108278b217006d6c3e629ef4ef43d2af74586",
       "skillPath": "skills/global-projects/SKILL.md",
       "source": "liangmiQwQ/mo",
@@ -92,7 +92,7 @@
       "sourceType": "github"
     },
     "stacked-prs": {
-      "commit": "f9460be577fdff6e9b2e776789957126e1618356",
+      "commit": "c10134cb858f133ee8e3ef3f7c3c09523d9e7e45",
       "computedHash": "fc1968e602c430934a411f8717b99cf7e72b77922f8f00d3d09d440c941ba5bf",
       "skillPath": "skills/stacked-prs/SKILL.md",
       "source": "liangmiQwQ/forkstack",
